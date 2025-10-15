@@ -1,0 +1,20 @@
+﻿{% extends "base.html" %}
+{% block title %}Nuovo articolo{% endblock %}
+
+{% block content %}
+<h2>Aggiungi un nuovo articolo</h2>
+
+<form method="POST">
+    <label for="titolo">Titolo:</label><br>
+    <input type="text" id="titolo" name="titolo"><br><br>
+
+    <label for="testo">Testo:</label><br>
+    <textarea id="testo" name="testo" rows="5" cols="40"></textarea><br><br>
+
+    <button type="submit">Pubblica</button>
+</form>
+
+{% if messaggio %}
+<p style="color:red">{{ messaggio }}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <header style="text-align:center; background-color:beige">
+        <h1>Benvenuti!</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contatti</a>
+        </nav>
+    </header>
+    {% block contenuto%}
+    <div style="text-align:center">
+        <h1>Vuoto</h1>
+        <h2>Mancano delle informazioni &Dagger;</h2>
+    </div>
+    {% endblock %}
+    <footer style="text-align: center; background-color: beige">
+        &copy; All Rights reserved 2025 <br />
+        {% block email%}
+        Owner non ha inserito l'email
+        {% endblock %}
+    </footer>
+</body>
+</html>

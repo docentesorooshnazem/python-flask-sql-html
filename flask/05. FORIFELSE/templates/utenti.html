@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    {% for utente in lista_utenti %}
+        {% if loop.first %}
+            <p>{{loop.index}}. {{utente}} --> primo utente</p>
+        {% elif loop.last %}
+            <p>{{loop.index}}. {{utente}} --> ultimo utente</p>
+        {% else %}
+            <p>{{loop.index}}. {{utente}}</p>
+        {% endif %}
+    {% endfor %}
+</body>
+</html>

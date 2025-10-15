@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+
+{% block title %} Risultati {% endblock %}
+
+{% block content%}
+<h2>
+    Risultati degli studenti:
+</h2>
+
+<ul>
+    {% for studente in studenti %}
+    <li>
+        {{studente.nome}} - Voto: {{studente.voto}} ->
+        {% if studente.voto > 5 %}
+            Promosso, Congradulazioni!!!!!!!!
+        {% else %}
+            Bocciato
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

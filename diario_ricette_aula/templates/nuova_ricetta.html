@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+
+{% block title%}Nuova Ricetta-{{super()}} {% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Scrivi una nuova ricetta</h2>
+    <form method="POST">
+        <input type="text" name="titolo" required /> <br /><br />
+        <textarea name="descrizione" rows="10" cols="50" required></textarea><br/><br/>
+        <button type="submit">Salva ricetta</button>
+    </form>
+</div>
+
+<a href="{{url_for('home')}}">Torna alla home page</a>
+{% endblock %}

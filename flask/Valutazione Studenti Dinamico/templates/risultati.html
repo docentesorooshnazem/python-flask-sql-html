@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Risultati{% endblock %}
+
+{% block content %}
+<h1>Risultati studenti</h1>
+<ul>
+    {% for s in studenti %}
+    <li>
+        {{ s.nome }} —
+        {% if s.voto is not none %}
+        Voto: {{ s.voto }} —
+        {% if s.voto >= 6 %}
+        Promosso
+        {% else %}
+        Bocciato
+        {% endif %}
+        {% else %}
+        Voto non valido
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+<a href="{{ url_for('index') }}">Torna alla Home</a>
+{% endblock %}

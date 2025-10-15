@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagina Personale - Soroosh Nazem</title>
+    <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+    <header>
+        <h1>Soroosh Nazem</h1>
+        <nav>
+            <a href="#bio">Biografia</a> |
+            <a href="#hobby">Hobby</a> |
+            <a href="#orario">Orario</a> |
+            <a href="#contatti">Contatti</a>
+        </nav>
+    </header>
+
+    <section id="bio">
+        <h2>Biografia</h2>
+        <table class="tableBio">
+            <tr class="tableRow">
+                <td class="tableData">
+                    <img src="../img/picture.jpg" alt="Foto di Soroosh">
+                </td>
+                <td class="tableData">
+                    <p>Ciao, mi chiamo Soroosh e sono un data engineer appassionato di dati e AI.</p>
+                </td>
+            </tr>
+        </table>        
+    </section>
+
+    <section id="hobby">
+        <h2>I miei hobby</h2>
+        <ol>
+            <li>Cucina</li>
+            <li>Musica</li>
+            <li>Programmazione</li>
+        </ol>
+
+        <h3>Lingue parlate</h3>
+        <ul>
+            <li>Italiano</li>
+            <li>Inglese</li>
+            <li>Persiano</li>
+        </ul>
+    </section>
+
+    <section id="orario">
+        <h2>Orario settimanale</h2>
+        <table>
+            <tr>
+                <th>Giorno</th>
+                <th>Attività</th>
+            </tr>
+            <tr>
+                <td>Lunedì</td>
+                <td>Lezione di Informatica</td>
+            </tr>
+            <tr>
+                <td>Martedì</td>
+                <td>Allenamento di calcio</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="contatti">
+        <h2>Contattami</h2>
+        <form>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome"><br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email"><br><br>
+
+            <label for="msg">Messaggio:</label><br>
+            <textarea id="msg" name="msg"></textarea><br><br>
+
+            <button type="submit">Invia</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Pagina creata da Soroosh Nazem - <a href="https://www.google.com">Google</a></p>
+    </footer>
+
+</body>
+</html>

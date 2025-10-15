@@ -1,0 +1,24 @@
+﻿{% extends "base.html" %}
+{% block title %}Sondaggio{% endblock %}
+
+{% block content %}
+<h2>Mini Sondaggio</h2>
+<form method="POST" action="/risultato">
+    <h3>1. Qual è il linguaggio usato da Flask?</h3>
+    <label><input type="radio" name="domanda1" value="a"> Java</label><br>
+    <label><input type="radio" name="domanda1" value="b"> Python</label><br>
+    <label><input type="radio" name="domanda1" value="c"> PHP</label><br><br>
+
+    <h3>2. Quale metodo HTTP usiamo per inviare un form?</h3>
+    <label><input type="radio" name="domanda2" value="a"> POST</label><br>
+    <label><input type="radio" name="domanda2" value="b"> GET</label><br>
+    <label><input type="radio" name="domanda2" value="c"> PUT</label><br><br>
+
+    <h3>3. Cosa serve il file base.html?</h3>
+    <label><input type="radio" name="domanda3" value="a"> Per caricare JavaScript</label><br>
+    <label><input type="radio" name="domanda3" value="b"> Per salvare i dati</label><br>
+    <label><input type="radio" name="domanda3" value="c"> Per creare una struttura comune ai template</label><br><br>
+
+    <button type="submit">Invia</button>
+</form>
+{% endblock %}

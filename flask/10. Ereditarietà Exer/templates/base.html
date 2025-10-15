@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Sito</title>
+</head>
+<body>
+    <nav style="text-align:center">
+        <a href="{{ url_for('home') }}">Home</a> |
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+    {% block content %}{% endblock %}
+    <footer style="text-align:center">
+        <p>&copy; 2025 Il Mio Sito. Tutti i diritti riservati.</p>
+        <p>Contatti: info@ilmiosito.com</p>
+        <p>
+            <a href="https://facebook.com">Facebook</a> |
+            <a href="https://twitter.com">Twitter</a>
+        </p>
+    </footer>
+</body>
+</html>

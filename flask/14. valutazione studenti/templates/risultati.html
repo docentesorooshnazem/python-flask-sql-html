@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Risultati{% endblock %}
+
+{% block content %}
+<h2>Risultati degli studenti:</h2>
+
+<ul>
+    {% for s in studenti %}
+    <li>
+        {{ s.nome }} - Voto: {{ s.voto }} →
+        {% if s.voto >= 6 %}
+        Promosso 🎉
+        {% else %}
+        Bocciato ❌
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+  {% set tutti_promossi = true %}
+  {% for s in studenti %}
+    {% if s.voto < 6 %}
+      {% set tutti_promossi = false %}
+    {% endif %}
+  {% endfor %}
+
+  {% if tutti_promossi %}
+<p><b>Ottimo lavoro di squadra! Tutti promossi!</b></p>
+  {% else %}
+<p><b>Ci sono ancora margini di miglioramento.</b></p>
+  {% endif %}
+{% endblock %}

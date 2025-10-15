@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Admin</th>
+            <th>Moderator</th>
+        </tr>
+        {% for utente in lista_utenti %}
+        <tr>
+            <td>{{utente}}</td>
+            {% if lista_utenti[utente]=="amministratore" %}
+            <td>&#9989;</td>
+            {% else %}
+            <td>&#10008;</td>
+            {% endif %}
+
+            {% if lista_utenti[utente]=="moderatore" %}
+            <td>&#9989;</td>
+            {% else %}
+            <td>&#10008;</td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

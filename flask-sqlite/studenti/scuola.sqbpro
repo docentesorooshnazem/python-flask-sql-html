@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="scuola.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="browser pragmas structure query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1084"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="corsi" custom_title="0" dock_id="3" table="4,5:maincorsi"/><dock_state state="000000ff00000000fd00000001000000020000043c00000316fc0100000003fb000000160064006f0063006b00420072006f007700730065003101000000000000043c0000000000000000fb000000160064006f0063006b00420072006f007700730065003201000000000000043c0000000000000000fb000000160064006f0063006b00420072006f00770073006500330100000000ffffffff0000011800ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="create.sql" filename="C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/create.sql">-- Reference to file &quot;C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/create.sql&quot; (not supported by this version) --</sql><sql name="query1.sql" filename="C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/query1.sql">-- Reference to file &quot;C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/query1.sql&quot; (not supported by this version) --</sql><sql name="SQL 4*">select * from cliente;
+
+select * from ordine;
+
+select * from ordine_dettaglio;
+
+select * from prodotto;
+
+
+select o.id_ordine, c.nome, c.cognome, o.dt_ordine from ordine o JOIN cliente c ON o.id_cliente=c.id_cliente;
+
+
+/*
+scrivi un query che mostro id_ordine con il nome_prodotto
+*/
+SELECT od.id_ordine, p.nome_prodotto, od.quantita from ordine_dettaglio od JOIN prodotto p ON od.id_prodotto=p.id_prodotto
+
+/*
+nome e cognome dei clienti che hanno fatto almeno un ordine
+*/
+/*sol 1. senza JOIN*/
+select nome, cognome from cliente where id_cliente in( 
+	select distinct(id_cliente) from ordine); 
+ 
+/*sol 2. JOIN*/
+SELECT distinct c.nome, c.cognome from cliente c JOIN ordine o on c.id_cliente=o.id_cliente; 
+</sql><sql name="SQL 5*">/*mostra tutti clienti anche quelli senza ordini, con ordini*/
+
+select c.nome, c.cognome, o.id_ordine, o.dt_ordine from cliente c LEFT JOIN ordine o on o.id_cliente=c.id_cliente;
+
+/*Calcola la spesa total di ciascun cliente*/
+SELECT t.nome, t.cognome, sum(t.prezzo*t.quantita) as 'spese_totale' from
+(SELECT c.id_cliente, 
+c.nome, c.cognome, 
+o.id_ordine, 
+o.dt_ordine, 
+od.id_prodotto, 
+od.quantita,
+p.nome_prodotto, 
+p.prezzo 
+from cliente c 
+JOIN ordine o ON c.id_cliente=o.id_cliente
+JOIN ordine_dettaglio od ON od.id_ordine=o.id_ordine
+JOIN prodotto p ON p.id_prodotto=od.id_prodotto) t group by t.nome, t.cognome;
+</sql><sql name="SQL 6*">SELECT t.nome, t.cognome, coalesce(sum(t.prezzo*t.quantita),0) as 'spese_totale' from
+(SELECT c.id_cliente, 
+c.nome, c.cognome, 
+o.id_ordine, 
+o.dt_ordine, 
+od.id_prodotto, 
+od.quantita,
+p.nome_prodotto, 
+p.prezzo 
+from cliente c 
+LEFT JOIN ordine o ON c.id_cliente=o.id_cliente
+LEFT JOIN ordine_dettaglio od ON od.id_ordine=o.id_ordine
+LEFT JOIN prodotto p ON p.id_prodotto=od.id_prodotto) t group by t.nome, t.cognome;</sql><sql name="insert.sql" filename="C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/insert.sql">-- Reference to file &quot;C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/insert.sql&quot; (not supported by this version) --</sql><sql name="query_Bonus.sql*" filename="C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/query_Bonus.sql">-- Reference to file &quot;C:/Users/soroo/OneDrive/Desktop/esercizi sql/RETAIL/query_Bonus.sql&quot; (not supported by this version) --</sql><current_tab id="6"/></tab_sql></sqlb_project>

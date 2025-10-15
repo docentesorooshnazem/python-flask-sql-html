@@ -1,0 +1,18 @@
+﻿{% extends 'base.html' %}
+
+{% block title %} HOME-{{super()}} {% endblock %}
+
+{% block content %}
+<div class="grid_ricette">
+    {% for ricetta in ricette %}
+    <div class="card_ricetta">
+        <h3>{{ricetta['titolo_ricetta']}}</h3>
+        <p class="autore">{{ricetta['nome_utente']}}</p>
+        <p>{{ricetta['descrizione_ricetta']}}</p>
+        <div class="azioni">
+            <a href="{{url_for('dettaglio_ricetta',id_ricetta=ricetta['id_ricetta'])}}">Vedi Dettaglio</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block sidebar %}
+<ul>
+    <li>Link 1</li>
+    <li>Link 2</li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<h2>Benvenuto nella Home</h2>
+<p>Qui va il contenuto principale.</p>
+{% include "pag-include.html" %}
+{% endblock %}
+
+
+{% block footer %}
+{{super()}}
+<p>Contattaci: info@miosito.it</p>
+{% include "pag-include.html" %}
+{% endblock %}
+
+

@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Elenco Studenti{% endblock %}
+
+{% block content %}
+<h2>Elenco studenti</h2>
+
+{% if studenti %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Voto</th>
+    </tr>
+    {% for s in studenti %}
+    <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Nessun studente presente nel database.</p>
+{% endif %}
+
+<br>
+<a href="/inserisci">Inserisci nuovo studente</a>
+{% endblock %}

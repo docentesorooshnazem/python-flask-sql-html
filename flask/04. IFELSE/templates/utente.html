@@ -1,0 +1,17 @@
+﻿<!DOCTYPE html>
+
+<html lang="it" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    {% if ruolo == "admin" %}
+        <p>Hai i privilegi da amministratore</p>
+    {% elif ruolo == "moderatore" %}
+        <p>Sei un moderatore</p>
+    {% else %}
+        <p>sei un semplice utente</p>
+    {% endif %}
+</body>
+</html>

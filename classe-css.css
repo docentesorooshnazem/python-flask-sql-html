@@ -1,0 +1,20 @@
+﻿.paragraph-principale {
+    background-color: navy;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.paragraph-secondario {
+    background-color: lightgray;
+    color: black;
+    padding: 10px;
+    text-align: left;
+}
+.paragraph-evidenziato {
+    background-color: yellow;
+    color: red;
+    font-weight: bold;
+    padding: 5px;
+    text-align: right;
+}

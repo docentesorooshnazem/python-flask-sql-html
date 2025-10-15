@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Utenti</title>
+</head>
+<body>
+    <header>
+        <h1>Elenco Utenti</h1>
+    </header>
+
+    <main>
+        <ul>
+            {% for nome in lista_utenti %}
+            <li>{{loop.index}}.{{ nome }}.{{loop.first}}.{{loop.last}}</li>
+            {% endfor %}
+        </ul>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Flask Demo</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Elenco Studenti{% endblock %}
+
+{% block content %}
+<h2>Elenco degli studenti</h2>
+
+<form method="POST" style="margin-bottom: 20px;">
+    <input type="text" name="ricerca" placeholder="Cerca per nome..." value="{{ ricerca or '' }}">
+    <button type="submit">🔍 Cerca</button>
+    <a href="{{ url_for('studenti') }}" style="margin-left: 10px;">Mostra tutti</a>
+</form>
+
+{% if studenti %}
+<table border="1" style="border-collapse: collapse; width: 70%; background-color: rgba(255,255,255,0.85);">
+    <tr style="background-color: #008080; color: white;">
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Voto</th>
+        <th>Azioni</th>
+    </tr>
+    {% for id, nome, voto in studenti %}
+    <tr>
+        <td style="text-align:center;">{{ id }}</td>
+        <td>{{ nome }}</td>
+        <td style="text-align:center;">{{ voto }}</td>
+        <td style="text-align:center;">
+            <a href="{{ url_for('modifica', id=id) }}" style="color: blue; text-decoration: none;">✏️ Modifica</a> |
+            <a href="{{ url_for('elimina', id=id) }}" style="color: red; text-decoration: none;"
+               onclick="return confirm('Sei sicuro di voler eliminare {{ nome }}?')">🗑️ Elimina</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Nessuno studente trovato.</p>
+{% endif %}
+
+<br>
+<a href="/inserisci">Torna all'inserimento</a>
+{% endblock %}

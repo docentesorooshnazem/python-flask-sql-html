@@ -1,0 +1,16 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Modifica Studente{% endblock %}
+
+{% block content %}
+<h2>Modifica Studente</h2>
+
+<form method="POST">
+    Nome: <input type="text" name="nome" value="{{ studente[0] }}" required><br><br>
+    Voto: <input type="number" name="voto" min="0" max="10" value="{{ studente[1] }}" required><br><br>
+    <button type="submit">Salva modifiche</button>
+</form>
+
+<br>
+<a href="/studenti">Torna alla lista</a>
+{% endblock %}

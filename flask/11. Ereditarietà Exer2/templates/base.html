@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Titolo di default{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>HEADER del sito</h1>
+    </header>
+
+    <aside>
+        {% block sidebar %}
+        <p>Sidebar di default</p>
+        {% endblock %}
+    </aside>
+
+    <main>
+        {% block content %}
+        <p>Contenuto di default</p>
+        {% endblock %}
+    </main>
+
+    <footer>
+        {% block footer %}
+        <p>Footer di default</p>
+        {% endblock %}
+    </footer>
+</body>
+</html>

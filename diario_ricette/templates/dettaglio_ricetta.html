@@ -1,0 +1,22 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ ricetta['titolo_ricetta'] }} - Diario di Ricette{% endblock %}
+
+{% block content %}
+<div class="ricetta-dettaglio">
+    <h2>{{ ricetta['titolo_ricetta'] }}</h2>
+    <p class="autore">👩‍🍳 {{ ricetta['nome_utente'] }}</p>
+    <p>{{ ricetta['descrizione_ricetta'] }}</p>
+
+    <div class="azioni">
+        {% if session.get('id_utente') %}
+        <form action="{{ url_for('toggle_like', id_ricetta=ricetta['id_ricetta']) }}" method="POST" style="display:inline;">
+            <button type="submit" class="like-btn">❤️ {{ ricetta['num_likes'] }}</button>
+        </form>
+        {% else %}
+        <span>❤️ {{ ricetta['num_likes'] }}</span>
+        {% endif %}
+    </div>
+
+    <p><a href="{{ url_for('home') }}">⬅️ Torna alla home</a></p>
+</div>
+{% endblock %}

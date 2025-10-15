@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Elenco articoli</h2>
+
+{% if articoli %}
+<ul>
+    {% for art in articoli %}
+    <li>
+        <a href="{{ url_for('articolo', id=art.id) }}">{{ art.titolo }}</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Nessun articolo disponibile.</p>
+{% endif %}
+{% endblock %}

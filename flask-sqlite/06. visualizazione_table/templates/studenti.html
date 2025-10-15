@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Elenco Studenti{% endblock %}
+
+{% block content %}
+<h2>Elenco degli studenti</h2>
+
+{% if studenti %}
+<table border="1" style="border-collapse: collapse; width: 60%; background-color: rgba(255,255,255,0.8);">
+    <tr style="background-color: #008080; color: white;">
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Voto</th>
+    </tr>
+    {% for id, nome, voto in studenti %}
+    <tr>
+        <td style="text-align:center;">{{ id }}</td>
+        <td>{{ nome }}</td>
+        <td style="text-align:center;">{{ voto }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Nessuno studente presente nel database.</p>
+{% endif %}
+
+<br>
+<a href="/inserisci">Torna all'inserimento</a>
+{% endblock %}

@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+{% block title %}Risultato{% endblock %}
+
+{% block content %}
+<h2>Risultati del sondaggio</h2>
+
+<p>Hai totalizzato {{ punteggio }} su 3 risposte corrette.</p>
+
+<ul>
+    {% for domanda, risposta in risposte.items() %}
+    <li>
+        Domanda {{ loop.index }} → Tua risposta:
+        {% if risposta %}
+        {{ risposta|upper }}
+        {% else %}
+        <em>non risposto</em>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+<p><strong>{{ messaggio }}</strong></p>
+
+<a href="/">Torna al sondaggio</a>
+{% endblock %}

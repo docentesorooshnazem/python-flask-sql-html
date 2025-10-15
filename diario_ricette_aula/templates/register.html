@@ -1,0 +1,13 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Registrazione{% endblock %}
+
+{% block content %}
+<h2>Registrazione</h2>
+<form method="POST">
+    Nome:<input type="text" name="nome" required/>
+    Email:<input type="text" name="email" required/>
+    Password:<input type="text" name="password" required/>
+    <button type="submit">Invia</button>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+﻿{% extends 'base.html' %}
+{% block title %}Nuova Ricetta - Diario di Ricette{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Scrivi una nuova ricetta</h2>
+
+    <form method="POST">
+        <label>Titolo della ricetta:</label><br>
+        <input type="text" name="titolo" required><br><br>
+
+        <label>Descrizione:</label><br>
+        <textarea name="descrizione" rows="6" required></textarea><br><br>
+
+        <button type="submit">Salva ricetta</button>
+    </form>
+
+    <p><a href="{{ url_for('home') }}">⬅️ Torna alla home</a></p>
+</div>
+{% endblock %}

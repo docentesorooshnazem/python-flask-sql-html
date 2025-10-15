@@ -1,0 +1,30 @@
+﻿{% extends 'base.html' %}
+{% block title %}Home - Diario di Ricette{% endblock %}
+
+{% block content %}
+<h2>Le ultime ricette</h2>
+
+<div class="grid-ricette">
+    {% for r in ricette %}
+    <div class="card-ricetta">
+        <h3>{{ r['titolo_ricetta'] }}</h3>
+        <p class="autore">👩‍🍳 {{ r['nome_utente'] }}</p>
+        <p>{{ r['descrizione_ricetta'][:150] }}...</p>
+
+        <div class="azioni">
+            <a href="{{ url_for('dettaglio_ricetta', id_ricetta=r['id_ricetta']) }}">Vedi</a>
+
+            {% if session.get('id_utente') %}
+            <form action="{{ url_for('toggle_like', id_ricetta=r['id_ricetta']) }}" method="POST" style="display:inline;">
+                <button type="submit" class="like-btn">❤️ {{ r['num_likes'] }}</button>
+            </form>
+            {% else %}
+            <span>❤️ {{ r['num_likes'] }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <p>Nessuna ricetta presente.</p>
+    {% endfor %}
+</div>
+{% endblock %}

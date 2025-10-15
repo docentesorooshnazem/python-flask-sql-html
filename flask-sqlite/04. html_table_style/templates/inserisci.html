@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Inserisci Studente{% endblock %}
+
+{% block content %}
+<h2>Inserisci nuovo studente</h2>
+
+<form method="POST">
+    Nome: <input type="text" name="nome" required><br><br>
+    Voto: <input type="number" name="voto" min="0" max="10" required><br><br>
+    <button type="submit">Salva</button>
+</form>
+
+{% if messaggio %}
+<p style="margin-top: 20px; color: #00ffcc;">
+    ✅ Studente <strong>{{ nome_inserito }}</strong> con voto
+    <strong>{{ voto_inserito }}</strong> inserito con successo!
+</p>
+{% endif %}
+
+<br>
+<a href="/studenti">Vedi elenco studenti</a>
+{% endblock %}

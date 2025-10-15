@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <title>Elenco Studenti</title>
+</head>
+<body>
+    <header style="text-align:center; background-color:antiquewhite">
+        <h1>Studenti</h1>
+    </header>
+    <table style="text-align:center; border-collapse:collapse">
+        <tr>
+            <th>ID</th>
+            <th>NOME</th>
+            <th>VOTO</th>
+            <th>ID CORSO</th>
+        </tr>
+        {% for studente in lista_studenti %}
+        <tr>
+            <td>{{studente[0]}}</td>          
+            <td>{{studente[1]}}</td>        
+            <td>{{studente[2]}}</td>
+            <td>{{studente[3]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
